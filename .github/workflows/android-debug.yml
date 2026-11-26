@@ -46,6 +46,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Default packages include the obsolete "tools" package, which makes sdkmanager fail.
+          # The runner already has the SDK; Gradle fetches platform/build-tools (licenses accepted here).
+          packages: ''
 
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
